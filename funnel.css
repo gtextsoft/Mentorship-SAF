@@ -364,3 +364,5 @@ textarea.field-input:focus { border-color: var(--blue); background: #fff; }
   html, body { overflow-x: hidden; }
   .prog-card { min-width: 0; }
 }
+
+.trophy.medal { display: grid; margin: 6px auto 18px; }
