@@ -458,8 +458,13 @@
 
     const card = el("section", { class: "welcome stagger" },
       el("div", { class: "w-hero" },
-        el("div", { class: "eyebrow" }, "🎁 A gift from Dr. Stephen Akintayo"),
-        el("h1", { class: "hero-title", html: "Dr. Stephen is giving you <em>two programmes, free.</em>" }),
+        el("div", { class: "hero-top" },
+          el("div", { class: "hero-copy" },
+            el("div", { class: "eyebrow" }, "🎁 A gift from Dr. Stephen Akintayo"),
+            el("h1", { class: "hero-title", html: "Dr. Stephen is giving you <em>two programmes, free.</em>" })),
+          el("figure", { class: "hero-photo" },
+            el("img", { src: "dr-stephen.jpg", alt: "Dr. Stephen Akintayo", width: "640", height: "637" }),
+            el("figcaption", {}, el("strong", { text: "Dr. Stephen Akintayo" }), el("span", { text: "Your mentor" })))),
         el("p", { class: "lead", text: "The Business Growth Conference and the 9-Figure Business Mentorship, yours at no cost. Register once to claim your place in both and to open the business record your mentors will work from." }),
         el("div", { class: "badges-row" }, ["✅ Free, no payment needed", "⏱️ About 10 minutes", "💾 Saves as you go", "🔒 Your answers stay private"].map((t) => el("span", { class: "pill", text: t }))),
         cta("desk-only")),
@@ -477,7 +482,9 @@
 
       el("blockquote", { class: "note-quote" },
         el("p", { text: "“Most businesses don't fail for lack of ideas. They fail because nobody is tracking the numbers or asking the hard questions each month. I want more than six months of teaching for you. I want six months of measurable growth we can see on paper.”" }),
-        el("footer", {}, el("strong", { text: "Dr. Stephen Akintayo" }), el("span", { text: "Founder, Gtext Holdings & Stephen Akintayo Foundation" }))),
+        el("footer", {},
+          el("img", { class: "sig-photo", src: "dr-stephen.jpg", alt: "", width: "56", height: "56", loading: "lazy" }),
+          el("div", {}, el("strong", { text: "Dr. Stephen Akintayo" }), el("span", { text: "Founder, Gtext Holdings, SACI Holding & Stephen Akintayo Foundation" })))),
 
       section("How it works", "Four steps from here to your first check-in.",
         el("ol", { class: "steps" }, steps.map(([t, d], i) => el("li", {}, el("span", { class: "step-n", text: String(i + 1) }), el("div", {}, el("strong", { text: t }), el("p", { text: d })))))),
