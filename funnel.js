@@ -29,15 +29,20 @@
 
   const CHAPTERS = [
     { id: "you", title: "Meet the founder", short: "About you", icon: "you", badge: "Founder ID",
-      intro: "First, the details we can find you by." },
+      intro: "First, the details we can find you by. This is how we confirm your place and send your access.",
+      why: "So we can confirm your place and send your access by email and WhatsApp." },
     { id: "biz", title: "The business", short: "Your business", icon: "biz", badge: "Builder",
-      intro: "If you run more than one business, tell us about the one you want this mentorship to grow." },
+      intro: "Tell us about the business you want this mentorship to grow. If you run more than one, pick that one.",
+      why: "So your mentors know what you sell, who buys it and how you sell." },
     { id: "num", title: "The scoreboard", short: "Your numbers", icon: "num", badge: "Numbers Ninja",
-      intro: "Your starting line. Rough figures are fine, and only the Foundation's team sees them." },
+      intro: "These numbers become month zero of your growth record. Rough figures are fine, and only the Foundation's team sees them.",
+      why: "Your starting line. We track it each month so by month six your growth is on paper." },
     { id: "goal", title: "The mission", short: "Challenges and goals", icon: "goal", badge: "Mission Locked",
-      intro: "Your mentors read this before your first session." },
+      intro: "Your mentors read this before your first session, so it starts with what's really in the way.",
+      why: "So your first session goes straight to what's in the way and where you're headed." },
     { id: "fund", title: "The war chest", short: "Budget and support", icon: "fund", badge: "Growth Ready",
-      intro: "So anything we recommend fits what you can comfortably afford. None of this affects your free access." },
+      intro: "So anything we recommend fits what you can comfortably afford. None of this affects your free access.",
+      why: "So any extra support we suggest fits your budget. It never affects your free access." },
   ];
 
   const MENTORSHIPS = [
@@ -418,21 +423,70 @@
     chrome(false);
     const draft = load();
     const resumable = draft && Object.keys(draft.answers).length > 0;
-    const card = el("section", { class: "stagger" },
-      el("div", { class: "eyebrow" }, "🎁 A gift from Dr. Stephen Akintayo"),
-      el("h1", { class: "hero-title", html: "Two programmes.<br><em>Zero cost.</em> Your move." }),
-      el("p", { class: "lead", text: "Unlock your free place in both programmes in 5 quick levels. Earn XP, collect badges and give your mentors the full picture of your business." }),
-      el("div", { class: "prog-cards" },
-        el("div", { class: "prog-card" }, el("span", { class: "tag", text: "Free · 13–17 Dec 2026" }), el("h3", { text: "Business Growth Conference" }), el("p", { text: "A live virtual retreat." })),
-        el("div", { class: "prog-card" }, el("span", { class: "tag", text: "Free · 17 Jan – 7 Mar 2027" }), el("h3", { text: "9-Figure Business Mentorship" }), el("p", { text: "Weekly sessions, plus monthly growth check-ins." }))),
-      el("div", { class: "levels-map" }, CHAPTERS.map((c, i) => el("span", { class: "lvl" }, el("b", { html: svg(c.icon, 16) }), `L${i + 1} ${c.title}`))),
-      el("div", { class: "badges-row" }, ["✅ Free, no payment", "⏱️ About 8 minutes", "💾 Auto-saves as you go", "🔒 Answers stay private"].map((t) => el("span", { class: "pill", text: t }))),
-      el("div", { class: "actions" },
-        resumable
-          ? el("button", { class: "btn gold big pulse", type: "button", onclick: () => { S = draft; sfx.next(); goToResume(); } }, `Continue my quest ⚡ ${draft.xp} XP`)
-          : el("button", { class: "btn gold big pulse", type: "button", onclick: () => { S = freshState(); start(); } }, "Start my quest →"),
-        resumable ? el("button", { class: "link-btn", type: "button", onclick: () => { localStorage.removeItem(DRAFT_KEY); S = freshState(); start(); } }, "Start over") :
-          el("span", { class: "hint desk", html: "or press <kbd>Enter ↵</kbd>" }))
+    const cta = (extra = "") => el("div", { class: `actions ${extra}` },
+      resumable
+        ? el("button", { class: "btn gold big pulse", type: "button", onclick: () => { S = draft; sfx.next(); goToResume(); } }, "Continue my registration →")
+        : el("button", { class: "btn gold big pulse", type: "button", onclick: () => { S = freshState(); start(); } }, "Claim my free place →"),
+      resumable ? el("button", { class: "link-btn", type: "button", onclick: () => { localStorage.removeItem(DRAFT_KEY); S = freshState(); start(); } }, "Start over") :
+        el("span", { class: "hint desk", html: "Free · about 10 minutes" }));
+
+    const section = (eyebrow, title, ...kids) => el("div", { class: "w-sec" },
+      el("div", { class: "eyebrow", text: eyebrow }), title ? el("h2", { class: "w-title", text: title }) : null, ...kids);
+
+    const timeline = [
+      ["When you register", "Your growth record", "Your starting point, set with our team.", "Free"],
+      ["13–17 Dec 2026", "Business Growth Conference", "A live virtual retreat with founders, CEOs and business leaders: strategy, systems and scaling lessons from stages across Africa, the UK and the USA.", "Free"],
+      ["17 Jan – 7 Mar 2027", "9-Figure Business Mentorship", "Move from survival to structured, scalable growth: 12 weekly topics, “Do This Now” exercises, real company case studies and workbooks.", "Free"],
+      ["Every month", "Growth check-in", "Your numbers, reviewed with your mentorship team.", ""],
+    ];
+    const steps = [
+      ["Register", "Tell us who you are and where your business stands today. About 10 minutes."],
+      ["We review your details", "Our team goes through your registration and confirms your place."],
+      ["You're verified", "Within 48 hours, look out for your confirmation by email and WhatsApp."],
+      ["Join and grow", "Get free access to both programmes and book your first growth check-in."],
+    ];
+    const faqs = [
+      ["Who can register?", "Anyone. Dr. Stephen Akintayo is giving these programmes for free, whether or not you have paid for one of his mentorships."],
+      ["Do I pay anything?", "No. The Business Growth Conference and the 9-Figure Business Mentorship are free. No payment and no purchase needed."],
+      ["Why do you need my business numbers?", "So we can measure your growth from day one to month six and focus your mentorship on what your records show. Your numbers stay confidential."],
+      ["Why do you ask about my budget?", "So any extra support we suggest fits your stage and what you can comfortably afford. It doesn't affect your free access, and you can tell us not to contact you about anything else."],
+      ["Why does it ask about Dr. Stephen's mentorships?", "It helps our team know where you are on your journey with Dr. Stephen. Your answer does not affect your free access."],
+      ["What if my business is still an idea?", "You can still register. Choose “Idea, not selling yet”, enter 0 for revenue questions that don't apply yet, and we'll track milestones like launch, first customers and first revenue."],
+      ["Can I stop and finish later?", "Yes. Your answers are saved in this browser as you go. Nothing is sent until you press “Send my registration”."],
+      ["Can I transfer my free access?", "No. Access is linked to your registration. Anyone you know can register for free themselves."],
+    ];
+
+    const card = el("section", { class: "welcome stagger" },
+      el("div", { class: "w-hero" },
+        el("div", { class: "eyebrow" }, "🎁 A gift from Dr. Stephen Akintayo"),
+        el("h1", { class: "hero-title", html: "Dr. Stephen is giving you <em>two programmes, free.</em>" }),
+        el("p", { class: "lead", text: "The Business Growth Conference and the 9-Figure Business Mentorship, yours at no cost. Register once to claim your place in both and to open the business record your mentors will work from." }),
+        el("div", { class: "badges-row" }, ["✅ Free, no payment needed", "⏱️ About 10 minutes", "💾 Saves as you go", "🔒 Your answers stay private"].map((t) => el("span", { class: "pill", text: t }))),
+        cta("desk-only")),
+
+      section("What you get, in order", "Two programmes. Zero cost.",
+        el("ol", { class: "timeline" }, timeline.map(([when, what, desc, tag]) => el("li", {},
+          el("span", { class: "tl-when", text: when }),
+          el("div", { class: "tl-body" }, el("strong", { text: what }), tag ? el("span", { class: "tl-tag", text: tag }) : null, el("p", { text: desc })))))),
+
+      section("Your growth record", "We don't just teach you. We keep the record.",
+        el("p", { class: "w-p", text: "This registration sets your starting line: what you sell, what came in last month, what's getting in the way. Each month you send a short update. By month six you can see your growth on paper, and your sessions are shaped around what the record shows." }),
+        el("div", { class: "why-grid" }, CHAPTERS.map((c, i) => el("div", { class: "why" },
+          el("span", { class: "why-ico", html: svg(c.icon, 18) }),
+          el("div", {}, el("strong", { text: `${i + 1}. ${c.short}` }), el("p", { text: c.why })))))),
+
+      el("blockquote", { class: "note-quote" },
+        el("p", { text: "“Most businesses don't fail for lack of ideas. They fail because nobody is tracking the numbers or asking the hard questions each month. I want more than six months of teaching for you. I want six months of measurable growth we can see on paper.”" }),
+        el("footer", {}, el("strong", { text: "Dr. Stephen Akintayo" }), el("span", { text: "Founder, Gtext Holdings & Stephen Akintayo Foundation" }))),
+
+      section("How it works", "Four steps from here to your first check-in.",
+        el("ol", { class: "steps" }, steps.map(([t, d], i) => el("li", {}, el("span", { class: "step-n", text: String(i + 1) }), el("div", {}, el("strong", { text: t }), el("p", { text: d })))))),
+
+      section("Questions", null,
+        el("div", { class: "faq" }, faqs.map(([q, a]) => el("details", {}, el("summary", { text: q }), el("p", { text: a })))),
+        el("p", { class: "fine", html: 'Your business information is confidential. It is seen only by the Foundation\'s team and is never shared publicly without your permission. Still stuck? Write to <a href="mailto:stephenakintayo@gmail.com">stephenakintayo@gmail.com</a>.' })),
+
+      cta("w-final")
     );
     swap(card, dir);
   }
@@ -457,7 +511,9 @@
     const card = el("section", { class: "stagger" });
     card.append(el("div", { class: "guide" },
       el("span", { class: "guide-avatar", "aria-hidden": "true", html: svg(ch.icon, 20) }),
-      el("span", { class: `guide-bubble${S.react ? " fresh" : ""}`, text: S.react || (isFirstOfChapter ? ch.intro : guideLine(q)) })));
+      isFirstOfChapter
+        ? el("span", { class: "guide-bubble", text: ch.intro })
+        : el("span", { class: `guide-bubble${S.react ? " fresh" : ""}`, text: S.react || guideLine(q) })));
     S.react = "";
     card.append(el("div", { class: "eyebrow" }, `Level ${q.ch + 1} · ${ch.title}`, el("span", { class: "qn", text: `Q${pos} of ${vis.length}` })));
     const titleId = `q-${S.qi}`;
@@ -814,6 +870,12 @@
       el("div", { class: "badge-shelf" }, [...CHAPTERS.map((c) => c.icon), "trophy"].map((ic, k) => { const s = el("span", { html: svg(ic, 24) }); s.style.animationDelay = `${0.2 + k * 0.12}s`; return s; })),
       requestId ? el("p", { class: "fine", text: `Reference: ${requestId}` }) : null,
       el("p", { class: "lead", text: "We'll review your registration and confirm by email and WhatsApp, usually within 48 hours. If you don't hear from us, write to stephenakintayo@gmail.com." }),
+      el("ol", { class: "steps next-steps" }, [
+        ["Registered", "Your starting line is set. Your growth record is open.", true],
+        ["We review your details", "Our team goes through your registration and confirms your place."],
+        ["You're verified", "Look out for your confirmation by email and WhatsApp within 48 hours."],
+        ["Join and grow", "Business Growth Conference from 13 Dec 2026, then the 9-Figure Business Mentorship from 17 Jan 2027, with a growth check-in every month."],
+      ].map(([t, d, done], i) => el("li", { class: done ? "done" : "" }, el("span", { class: "step-n", html: done ? svg("check", 16) : String(i + 1) }), el("div", {}, el("strong", { text: t }), el("p", { text: d }))))),
       el("div", { class: "actions", style: "justify-content:center" },
         el("a", { class: "btn", href: "mailto:stephenakintayo@gmail.com" }, "Contact the team ✉️")));
     swap(card, "fwd");
