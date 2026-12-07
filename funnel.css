@@ -30,7 +30,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -361,7 +361,7 @@ textarea.field-input:focus { border-color: var(--blue); background: #fff; }
 .guide-bubble.fresh { background: var(--blue); color: #fff; border-color: var(--blue); animation: bubblePop .5s var(--spring) both; }
 @keyframes bubblePop { from { transform: scale(.6) translateX(-12px); opacity: 0; } }
 @media (max-width: 640px) {
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }
   .prog-card { min-width: 0; }
 }
 
@@ -434,3 +434,9 @@ textarea.field-input:focus { border-color: var(--blue); background: #fff; }
   .w-final { margin: 22px -18px 0; padding: 12px 18px max(12px, env(safe-area-inset-bottom)); border-radius: 0; }
   .w-final .btn { max-width: none; }
 }
+
+/* bottom CTA only pins once the hero CTA has scrolled away */
+.w-final { position: static; }
+.w-final.pinned { position: sticky; }
+
+.note-quote::before { content: none; }

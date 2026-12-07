@@ -489,6 +489,11 @@
       cta("w-final")
     );
     swap(card, dir);
+    /* Pin the bottom CTA only when the hero CTA is off-screen (always on phones, where the hero CTA is hidden). */
+    const heroCta = $(".desk-only", card), finalCta = $(".w-final", card);
+    if ("IntersectionObserver" in window && heroCta) {
+      new IntersectionObserver(([e]) => finalCta.classList.toggle("pinned", !e.isIntersecting)).observe(heroCta);
+    } else finalCta.classList.add("pinned");
   }
   function start() {
     sfx.next(); S.screen = "q"; S.qi = 0; render("fwd");
